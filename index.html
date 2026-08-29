@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VibeList | Custom Playlist Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <h1>🎵 VibeList</h1>
+      <p>Generate curated playlists by Language, Mood, Vibe & Genre</p>
+    </div>
+    <div class="controls-inline">
+      <button id="shuffleBtn" class="btn small">Shuffle</button>
+      <button id="copyBtn" class="btn small">Copy JSON</button>
+      <button id="downloadBtn" class="btn small">Download JSON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter Controls -->
+    <section class="filter-panel">
+      <h2>Build Your Vibe</h2>
+      
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="language">Language</label>
+          <select id="language" aria-label="Language">
+            <option value="all">Any Language</option>
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Korean">Korean</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="mood">Mood</label>
+          <select id="mood" aria-label="Mood">
+            <option value="all">Any Mood</option>
+            <option value="Happy">Happy</option>
+            <option value="Chill">Chill</option>
+            <option value="Melancholy">Melancholy</option>
+            <option value="Energetic">Energetic</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="vibe">Vibe</label>
+          <select id="vibe" aria-label="Vibe">
+            <option value="all">Any Vibe</option>
+            <option value="Late Night Drive">Late Night Drive</option>
+            <option value="Workout">Workout</option>
+            <option value="Study Focus">Study Focus</option>
+            <option value="Party">Party</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="genre">Genre</label>
+          <select id="genre" aria-label="Genre">
+            <option value="all">Any Genre</option>
+            <option value="Pop">Pop</option>
+            <option value="Indie/Lo-Fi">Indie / Lo-Fi</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+            <option value="Rock">Rock</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="limit">Max tracks</label>
+          <input id="limit" type="number" min="1" max="50" value="12" />
+        </div>
+
+        <div class="filter-group">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="relevance">Relevance</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="duration">Duration (short → long)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button id="generateBtn" class="btn-generate">Generate Playlist</button>
+        <small class="hint">Tip: Click a track's ▶ to preview (samples)</small>
+      </div>
+    </section>
+
+    <!-- Playlist Output -->
+    <section class="playlist-panel">
+      <div class="playlist-header">
+        <h2 id="playlist-title">Your Custom Playlist</h2>
+        <div class="meta">
+          <span id="track-count" class="badge">0 Songs</span>
+        </div>
+      </div>
+      
+      <div id="playlist-container" class="playlist-list">
+        <!-- Tracks populate dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Made with ♥ — VibeList demo</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
